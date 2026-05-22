@@ -1,0 +1,4 @@
+## 2024-05-22 - [Vite Config API Key Injection]
+**Vulnerability:** The `vite.config.ts` was using the `define` directive to inject the `GEMINI_API_KEY` environment variable directly into the client-side bundle.
+**Learning:** In Vite, using `define` with `JSON.stringify(env.VAR)` directly replaces all occurrences of that global variable in the client-side code with the hardcoded value during build. This exposes server-side secrets or developer environment keys in the compiled frontend code, bypassing any intended BYOK (Bring Your Own Key) pattern or secure storage (like `localStorage`).
+**Prevention:** Never use Vite's `define` to inject secrets or API keys. If the application requires a client-side key, it must be provided dynamically by the user (e.g., via a settings modal and stored in `localStorage`) or fetched securely from a backend server at runtime.
