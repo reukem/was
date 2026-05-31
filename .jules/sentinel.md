@@ -1,0 +1,4 @@
+## 2026-05-31 - [CRITICAL] Prevent API Key Exposure in Vite build
+**Vulnerability:** The application was exposing the Gemini API Key into the client-side bundle via Vite's `define` directive, reading it from `.env.local` using `loadEnv` and injecting it as `process.env.GEMINI_API_KEY`.
+**Learning:** Vite's `define` replaces strings globally during the build process, which injects server-side secrets directly into the static output files if misconfigured. The application uses a Bring Your Own Key (BYOK) pattern stored in `localStorage`, meaning it doesn't need to and should not bake credentials into the build.
+**Prevention:** Remove exposed secrets from Vite's `define` configuration by replacing the value with an empty string (`JSON.stringify('')`) rather than completely deleting the key. This prevents potential `ReferenceError: process is not defined` crashes in downstream modules that might probe for the variable's existence.
