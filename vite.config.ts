@@ -15,8 +15,11 @@ export default defineConfig(({ mode }) => {
         tailwindcss()
       ],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        // 🛡️ Sentinel: Hardcoded secrets removed.
+        // Replaced with empty strings to prevent ReferenceError in downstream modules.
+        // App uses BYOK pattern (reading from localStorage) instead.
+        'process.env.API_KEY': JSON.stringify(''),
+        'process.env.GEMINI_API_KEY': JSON.stringify('')
       },
       resolve: {
         alias: {
