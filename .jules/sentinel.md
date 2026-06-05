@@ -1,0 +1,4 @@
+## 2024-06-05 - [CRITICAL] Prevented Vite Client Bundle Key Leakage
+**Vulnerability:** The Gemini API key (`GEMINI_API_KEY`) was being directly embedded into the Vite client build using `define: { 'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY) }`.
+**Learning:** Using `define` in `vite.config.ts` exposes the values directly to the client-side bundle. This means anyone with access to the source files would see the secret key, even if it's protected in `.env.local` files because Vite statically replaces the references during build time.
+**Prevention:** Rather than directly deleting the key in Vite config, I replaced `env.GEMINI_API_KEY` with an empty string (`JSON.stringify('')`). This avoids potential `ReferenceError: process is not defined` crashes in any code relying on those global variables while removing the secret. We will solely rely on `localStorage` (Bring Your Own Key) on the client side, as per the established pattern in SettingsModal.
