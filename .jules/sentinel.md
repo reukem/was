@@ -1,0 +1,4 @@
+## 2024-06-06 - Prevent API Key exposure in Vite configuration
+**Vulnerability:** The application was inadvertently injecting its server-side environment variables (`GEMINI_API_KEY`) directly into the client-side bundle via the Vite `define` configuration.
+**Learning:** Even if `GEMINI_API_KEY` is loaded from the environment or `.env` files locally, passing it through `define: { 'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY) }` hardcodes the key into the resulting static JavaScript files, exposing it to anyone who inspects the client-side code.
+**Prevention:** Avoid defining sensitive variables in Vite's `define` block. When refactoring to remove these, ensure they are replaced with `JSON.stringify('')` instead of removing the keys entirely to prevent `process is not defined` errors in the client-side code that still references them. Rely entirely on a Bring Your Own Key (BYOK) architecture for client-side API requests instead.
