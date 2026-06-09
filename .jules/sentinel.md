@@ -1,0 +1,4 @@
+## 2025-06-09 - Client-side Secret Injection via Vite Define
+**Vulnerability:** The application was exposing the server-side environment variable `GEMINI_API_KEY` to the client-side browser bundle by using Vite's `define` directive to inject it as `process.env.API_KEY` and `process.env.GEMINI_API_KEY`.
+**Learning:** This codebase uses a "Bring Your Own Key" (BYOK) pattern stored in localStorage, which conflicts with injecting the environment variable directly. The injection of the server's `.env` variable directly exposes it to the client, leading to hardcoded secrets in the JavaScript bundle. Deleting the `define` keys entirely can cause downstream `ReferenceError: process is not defined` if any libraries check for it.
+**Prevention:** Always use `JSON.stringify('')` as a replacement in Vite's `define` config when removing a previously exposed API key, and avoid injecting sensitive server-side variables directly into client-side build tools.
