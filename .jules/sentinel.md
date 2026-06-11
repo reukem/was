@@ -1,0 +1,4 @@
+## 2024-06-11 - [Vite Define API Key Exposure]
+**Vulnerability:** The `vite.config.ts` was utilizing Vite's `define` option to inject `env.GEMINI_API_KEY` into the client-side bundle globally via `process.env.API_KEY` and `process.env.GEMINI_API_KEY`.
+**Learning:** Even though the app uses a BYOK (Bring Your Own Key) model dynamically reading from `localStorage`, injecting server-side `.env` variables via the `define` option in Vite bundles them directly into the compiled static client assets. This inadvertently exposes any local or build-environment API keys to anyone accessing the site.
+**Prevention:** Never use Vite's `define` option to inject secrets. Since removing the `define` fields completely might cause downstream modules checking for `process.env.*` to crash with `ReferenceError: process is not defined`, the correct mitigation is to replace the secret's value with an empty string (`JSON.stringify('')`).
