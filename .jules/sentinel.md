@@ -1,0 +1,4 @@
+## 2024-05-24 - [Remove Hardcoded Gemini API Key in Client Bundle]
+**Vulnerability:** The server's `GEMINI_API_KEY` environment variable was being injected directly into the client-side bundle via Vite's `define` configuration, exposing the secret key to all users.
+**Learning:** Vite's `define` replaces variables as strings statically during build time. Injecting secrets here makes them visible in the downloaded JavaScript bundle. Downstream code that probes for `process.env` properties may crash with `ReferenceError` if the defined keys are entirely removed, requiring them to be replaced with empty strings.
+**Prevention:** Never inject server-side secrets (like API keys) into the client-side bundle via Vite's `define` or `import.meta.env` unless they are explicitly meant to be public (like Firebase config). Rely on the BYOK (Bring Your Own Key) pattern using localStorage for sensitive user keys.
