@@ -1,0 +1,4 @@
+## 2024-06-14 - [CRITICAL] Fix API Key Leak in Vite Config
+**Vulnerability:** The `vite.config.ts` file injected the `GEMINI_API_KEY` environment variable directly into the client-side bundle via the `define` configuration (`'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)`), causing a hardcoded secret to be leaked to anyone accessing the site.
+**Learning:** When removing exposed secrets from Vite's `define` configuration, it's safer to replace the value with an empty string (`JSON.stringify('')`) rather than completely deleting the key to prevent potential `ReferenceError: process is not defined` crashes in downstream modules that might probe for the variable's existence.
+**Prevention:** Always use a Bring Your Own Key (BYOK) pattern for sensitive API keys in client-side applications (like reading from `localStorage`) and never use Vite's `define` to inject secrets from the `.env` file into the build output.
