@@ -1,0 +1,4 @@
+## 2025-02-14 - Fix Exposed API Key in Vite Build Configuration
+**Vulnerability:** The server-side secret `GEMINI_API_KEY` was exposed directly in the client-side bundle via the `define` property in `vite.config.ts`.
+**Learning:** Removing the variables `process.env.API_KEY` and `process.env.GEMINI_API_KEY` entirely from the `define` block can cause a `ReferenceError: process is not defined` if downstream modules (like legacy code or dependencies) check for their existence. Replacing the values with `JSON.stringify('')` is a much safer approach that stops the leak while maintaining runtime stability.
+**Prevention:** Avoid defining server-side secrets in Vite's `define` entirely. When cleaning up legacy `define` configurations, use empty string substitution (`JSON.stringify('')`) rather than key deletion to prevent crashes from downstream variable probing.
