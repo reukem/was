@@ -1,0 +1,4 @@
+## 2024-05-24 - [CRITICAL] Prevent Hardcoded Secrets Exposure in Vite Config
+**Vulnerability:** The application was exposing the server-side environment variable `GEMINI_API_KEY` to the client-side bundle by using `JSON.stringify(env.GEMINI_API_KEY)` within the `define` directive of `vite.config.ts`.
+**Learning:** Using Vite's `define` with process variables directly injects their values into the compiled JavaScript bundle. Attempting to completely remove these configurations could crash downstream modules if they rely on the existence of the `process.env.API_KEY` or similar properties (e.g., throwing a `ReferenceError: process is not defined`).
+**Prevention:** Rather than directly removing the keys from the `define` configuration, ensure they are replaced with empty strings (`JSON.stringify('')`). This removes the sensitive data from the client payload while satisfying any code that checks for the existence of the property, preventing potential runtime crashes.
