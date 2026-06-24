@@ -1,0 +1,4 @@
+## 2024-10-26 - Exposed API Key in Vite Build Process
+**Vulnerability:** The application was inadvertently bundling the server-side environment variable `GEMINI_API_KEY` into the client-side build bundle using Vite's `define` configuration. This effectively exposed the API key to anyone examining the client-side JavaScript bundle, undermining the intended Bring Your Own Key (BYOK) architecture.
+**Learning:** When attempting to remove secrets from Vite's `define` block, simply deleting the entry might cause `ReferenceError: process is not defined` errors in third-party libraries or internal code that relies on these variables existing on the `process` object.
+**Prevention:** Rather than deleting the keys from the `define` configuration, replace the sensitive values with empty strings (e.g., `JSON.stringify('')`). This prevents the leakage of the sensitive API key while simultaneously preserving the object structure that downstream dependencies may expect.
