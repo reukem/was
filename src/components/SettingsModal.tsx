@@ -55,6 +55,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
                         </p>
                         <div className="relative">
                             <input
+                                maxLength={200}
                                 type="password"
                                 value={apiKey}
                                 onChange={(e) => setApiKey(e.target.value)}
@@ -82,6 +83,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
                         </p>
                         <div className="relative">
                             <input
+                                maxLength={200}
                                 type="password"
                                 value={elevenLabsKey}
                                 onChange={(e) => setElevenLabsKey(e.target.value)}
