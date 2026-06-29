@@ -1,0 +1,4 @@
+## 2026-06-29 - Client-Side API Key Injection via Vite Config
+**Vulnerability:** The application was injecting the Gemini API key from the server's environment directly into the client-side bundle using Vite's `define` configuration (`'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY)`).
+**Learning:** Even if an application correctly switches to a Bring Your Own Key (BYOK) pattern for users (reading from `localStorage`), lingering build configurations like `define` can still inadvertently bake server-side secrets into the distributed client JavaScript if not properly cleaned up.
+**Prevention:** Never use Vite's `define` directive to inject server-side secrets or API keys. If a legacy codebase expects a variable to be defined, replace it with an empty string (`JSON.stringify('')`) rather than deleting it to prevent `ReferenceError` crashes while ensuring no secrets are exposed.
