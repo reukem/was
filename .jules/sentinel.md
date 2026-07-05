@@ -1,0 +1,4 @@
+## 2025-02-27 - Vite Define Secret Injection overrides BYOK
+**Vulnerability:** The application was exposing build-environment secrets (`env.GEMINI_API_KEY`) to the client bundle via Vite's `define` configuration.
+**Learning:** Hardcoding or injecting secrets via `define` at build time permanently bakes them into the client-side JavaScript. This directly undermines the application's intended "Bring Your Own Key" (BYOK) architecture, which relies on secure local storage.
+**Prevention:** Avoid injecting secrets using build tools like Vite `define`. Any secrets required by downstream dependencies should either be dynamically requested from the user via the UI (as seen with `SettingsModal.tsx`) or handled securely server-side. Additionally, to avoid `ReferenceError` crashes during refactoring, replace the defined value with an empty string rather than removing the definition entirely.
